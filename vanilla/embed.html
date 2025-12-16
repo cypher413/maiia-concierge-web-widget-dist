@@ -1,0 +1,62 @@
+<!--
+  MAIIA Concierge Chatbot - Embed Snippet
+  
+  INSTALLATION:
+  1. Replace YOUR_PROPERTY_ID below with the Property ID provided by MAIIA
+  2. Copy this entire block
+  3. Paste it before the closing </body> tag in your HTML
+  
+  OPTIONAL:
+  - Change zIndex if the widget appears behind other elements (default: 9999)
+  - Change theme to 'dark' for dark mode
+  - Change locale for interface language: 'en', 'sr', 'de', 'fr', 'it', 'es', 'ru'
+-->
+
+<!-- Widget Container -->
+<div id="maiia-chat-app"></div>
+
+<!-- Dependencies -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/vue-demi@0.14.7/lib/index.iife.js"></script>
+<script src="https://unpkg.com/pinia@2.1.7/dist/pinia.iife.prod.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/vuetify@3.4.9/dist/vuetify.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/vuetify@3.4.9/dist/vuetify.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css" rel="stylesheet" />
+
+<!-- MAIIA Widget -->
+<link rel="stylesheet" href="https://websiteaddon.maiiaconcierge.ai/style.css" />
+<script src="https://websiteaddon.maiiaconcierge.ai/maiia-widget.umd.js"></script>
+
+<!-- Widget Initialization -->
+<script>
+(function() {
+    var config = {
+        propertyId: 'YOUR_PROPERTY_ID',  // REQUIRED: Replace with your Property ID
+        zIndex: '9999',                   // Optional: Increase if widget appears behind other elements
+        theme: 'light',                   // Optional: 'light' or 'dark'
+        locale: 'en'                      // Optional: 'en', 'sr', 'de', 'fr', 'it', 'es', 'ru'
+    };
+
+    var checkDependencies = setInterval(function() {
+        if (window.Vue && window.VueDemi && window.Pinia && window.Vuetify && window.MaiiaWidget) {
+            clearInterval(checkDependencies);
+            try {
+                window.MaiiaWidget.init('maiia-chat-app', {
+                    propertyId: config.propertyId,
+                    zIndex: config.zIndex,
+                    theme: config.theme,
+                    locale: config.locale,
+                    domain: 'https://websiteaddon.maiiaconcierge.ai'
+                });
+            } catch (error) {
+                console.error('MAIIA: Widget initialization error:', error);
+            }
+        }
+    }, 100);
+
+    setTimeout(function() {
+        clearInterval(checkDependencies);
+    }, 10000);
+})();
+</script>
+
