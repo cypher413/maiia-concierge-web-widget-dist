@@ -1,27 +1,29 @@
-# MAIIA Concierge - WordPress Plugin
+# MAIIA Website Sales Agent — WordPress Plugin
 
 ## Installation
 
 1. Download `maiia-concierge-chatbot.zip`
-2. In WordPress admin: **Plugins → Add New → Upload Plugin**
-3. Select the zip file → **Install Now** → **Activate**
-4. Go to **Settings → MAIIA Concierge**
-5. Enter your **Property ID**
-6. Click **Save Settings**
+2. WordPress admin → **Plugins → Add New → Upload Plugin**
+3. Install → Activate
+4. **Settings → MAIIA Concierge**
+5. Enter **Property ID** → **Save Settings**
 
 ## Settings
 
 | Field | Description |
 |-------|-------------|
-| **Widget Domain** | Leave as default |
-| **Property ID** | Your ID from MAIIA (required) |
-| **Theme** | Light or Dark |
-| **Language** | Interface language |
-| **Z-Index** | Increase if widget is hidden (try 99999) |
+| Widget Domain | Leave default unless MAIIA specifies otherwise |
+| Property ID | Required — from MAIIA |
+| Theme | Light or Dark |
+| Language | Interface language |
+| Z-Index | Increase if the widget is covered by site UI |
 
 ## Troubleshooting
 
-**Widget behind footer/elements:** Increase Z-Index to 99999 or 999999
+**Behind footer / sticky bars:** Set Z-Index to `99999` or higher.
 
-**Widget not loading:** Check Property ID is correct
+**Not loading:** Confirm Property ID and that the site domain is allowed in MAIIA.
 
+## Support
+
+support@maiiaconcierge.ai

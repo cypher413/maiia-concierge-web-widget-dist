@@ -1,79 +1,66 @@
-# MAIIA Concierge Chatbot - Developer Distribution
+# MAIIA Website Sales Agent — Developer Kit
 
-This package contains everything needed to embed the MAIIA Concierge AI chatbot on your website.
+Embed the Website Sales Agent on a hotel website. New installs use the CDN loader snippet below.
 
-## Package Contents
+## Contents
 
 ```
-dist-developers/
-├── wordpress/                      # For WordPress websites
-│   ├── mojo-chat-bot.php          # Plugin source file
-│   └── maiia-concierge-chatbot.zip # Ready to install plugin
-│
-├── vanilla/                        # For all other websites
-│   └── embed.html                  # Embed snippet
-│
-└── README.md                       # This file
+.
+├── vanilla/
+│   ├── embed.loader.html   # Recommended install
+│   ├── embed.html          # Previous install method (still works)
+│   └── README.md
+├── wordpress/
+│   ├── mojo-chat-bot.php
+│   ├── mojo-chat-bot.legacy-2.3.0.php
+│   ├── maiia-concierge-chatbot.zip
+│   └── README.md
+└── README.md
 ```
 
----
+## Recommended install (vanilla)
 
-## WordPress Installation
+1. Open `vanilla/embed.loader.html`
+2. Set `propertyId` to the ID from MAIIA
+3. Paste before `</body>`
 
-1. Download `wordpress/maiia-concierge-chatbot.zip`
-2. In WordPress admin, go to **Plugins → Add New → Upload Plugin**
-3. Select the zip file and click **Install Now**
-4. Click **Activate**
-5. Go to **Settings → MAIIA Concierge**
-6. Enter your **Property ID** (provided by MAIIA)
-7. Click **Save Settings**
-
-### Configuration Options
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **Property ID** | Your unique identifier (required) | - |
-| **Theme** | Light or Dark mode | Light |
-| **Language** | Interface language | English |
-| **Z-Index** | Stack order (increase if widget is hidden behind elements) | 9999 |
-
----
-
-## Vanilla (Non-WordPress) Installation
-
-1. Open `vanilla/embed.html`
-2. Copy the entire content
-3. Replace `YOUR_PROPERTY_ID` with your Property ID
-4. Paste before `</body>` in your HTML
-
-### Minimal Configuration
-
-Only the Property ID is required. The snippet includes default values for all other options.
-
-```javascript
-var config = {
-    propertyId: 'YOUR_PROPERTY_ID',  // REQUIRED
-    zIndex: '9999',                   // Optional
-    theme: 'light',                   // Optional
-    locale: 'en'                      // Optional
-};
+```html
+<script>
+  window.MaiiaConfig = {
+    propertyId: 'YOUR_PROPERTY_ID',
+    theme: 'light',
+    locale: 'en',
+    zIndex: '9999'
+  };
+</script>
+<script async src="https://websiteaddon.maiiaconcierge.ai/loader.js"></script>
 ```
 
----
+## WordPress
+
+1. Upload `wordpress/maiia-concierge-chatbot.zip` (Plugins → Add New → Upload)
+2. Activate → **Settings → MAIIA Concierge**
+3. Enter Property ID → Save
+
+## Configuration
+
+| Field | Notes |
+|-------|--------|
+| `propertyId` | Required — from MAIIA |
+| `theme` | `light` or `dark` |
+| `locale` | `en`, `sr`, `de`, `fr`, `it`, `es`, `ru` |
+| `zIndex` | Raise if the widget sits behind site UI (e.g. `99999`) |
+
+## Previous install method
+
+Sites already using `embed.html` or an older WordPress plugin build continue to work. For new sites, use `embed.loader.html` / plugin v2.4.0+.
 
 ## Troubleshooting
 
-### Widget appears behind other elements
-Increase the `zIndex` value. Try `99999` or `999999`.
+**Widget behind other elements:** Increase `zIndex`.
 
-### Widget not appearing
-- Verify your Property ID is correct
-- Check browser console for errors
-- Ensure no ad-blockers are interfering
-
----
+**Widget missing:** Confirm Property ID, browser console, ad blockers, and that the site origin is allowed for the property in MAIIA.
 
 ## Support
 
-For assistance, contact: support@maiiaconcierge.ai
-
+support@maiiaconcierge.ai

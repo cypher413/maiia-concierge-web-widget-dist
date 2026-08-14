@@ -1,26 +1,26 @@
-# MAIIA Concierge - Vanilla Embed
+# MAIIA Website Sales Agent — Vanilla Embed
 
-## Installation
+## Recommended
 
-1. Open `embed.html` in a text editor
-2. Replace `YOUR_PROPERTY_ID` with your Property ID
-3. Copy the entire content
-4. Paste before `</body>` in your website HTML
-
-## Configuration
+1. Open `embed.loader.html`
+2. Replace `YOUR_PROPERTY_ID`
+3. Paste before `</body>`
 
 ```javascript
-var config = {
-    propertyId: 'YOUR_PROPERTY_ID',  // REQUIRED
-    zIndex: '9999',                   // Increase if widget hidden
-    theme: 'light',                   // 'light' or 'dark'
-    locale: 'en'                      // 'en','sr','de','fr','it','es','ru'
+window.MaiiaConfig = {
+  propertyId: 'YOUR_PROPERTY_ID',
+  zIndex: '9999',
+  theme: 'light',
+  locale: 'en'
 };
 ```
 
+## Previous install method
+
+`embed.html` remains valid for sites already using it. Prefer `embed.loader.html` for new work.
+
 ## Troubleshooting
 
-**Widget behind footer:** Change zIndex to '99999' or '999999'
+**Behind footer / sticky bars:** Raise `zIndex` to `99999`.
 
-**Widget not appearing:** Verify Property ID is correct
-
+**Not appearing:** Check Property ID and that the site domain is allowed in MAIIA.
