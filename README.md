@@ -1,24 +1,22 @@
 # MAIIA Website Sales Agent — Developer Kit
 
-Embed the Website Sales Agent on a hotel website. New installs use the CDN loader snippet below.
+Embed the Website Sales Agent on a hotel website.
 
 ## Contents
 
 ```
 .
 ├── vanilla/
-│   ├── embed.loader.html   # Recommended install
-│   ├── embed.html          # Previous install method (still works)
+│   ├── embed.loader.html
 │   └── README.md
 ├── wordpress/
 │   ├── mojo-chat-bot.php
-│   ├── mojo-chat-bot.legacy-2.3.0.php
 │   ├── maiia-concierge-chatbot.zip
 │   └── README.md
 └── README.md
 ```
 
-## Recommended install (vanilla)
+## Vanilla
 
 1. Open `vanilla/embed.loader.html`
 2. Set `propertyId` to the ID from MAIIA
@@ -50,10 +48,6 @@ Embed the Website Sales Agent on a hotel website. New installs use the CDN loade
 | `theme` | `light` or `dark` |
 | `locale` | `en`, `sr`, `de`, `fr`, `it`, `es`, `ru` |
 | `zIndex` | Raise if the widget sits behind site UI (e.g. `99999`) |
-
-## Previous install method
-
-Sites already using `embed.html` or an older WordPress plugin build continue to work. For new sites, use `embed.loader.html` / plugin v2.4.0+.
 
 ## Troubleshooting
 

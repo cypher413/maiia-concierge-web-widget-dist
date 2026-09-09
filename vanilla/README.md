@@ -1,7 +1,5 @@
 # MAIIA Website Sales Agent — Vanilla Embed
 
-## Recommended
-
 1. Open `embed.loader.html`
 2. Replace `YOUR_PROPERTY_ID`
 3. Paste before `</body>`
@@ -14,10 +12,6 @@ window.MaiiaConfig = {
   locale: 'en'
 };
 ```
-
-## Previous install method
-
-`embed.html` remains valid for sites already using it. Prefer `embed.loader.html` for new work.
 
 ## Troubleshooting
 
